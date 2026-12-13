@@ -110,58 +110,54 @@ st.subheader(":green[Customer details]")
 
 
 with st.form("churn_prediction_form"):
-    left, right = st.columns(2)
+    tenure_min, tenure_max = numeric_limits["Tenure"]
+    tenure = st.number_input(
+        "Tenure (months)",
+        min_value=int(tenure_min),
+        max_value=int(tenure_max),
+        value=min(7, int(tenure_max)),
+        step=1,
+    )
 
-    with left:
-        tenure_min, tenure_max = numeric_limits["Tenure"]
-        tenure = st.number_input(
-            "Tenure (months)",
-            min_value=int(tenure_min),
-            max_value=int(tenure_max),
-            value=min(7, int(tenure_max)),
-            step=1,
-        )
+    monthly_min, monthly_max = numeric_limits["MonthlyCharges"]
+    monthly_charges = st.number_input(
+        "Monthly charges",
+        min_value=float(monthly_min),
+        max_value=float(monthly_max),
+        value=float(min(max(70.0, monthly_min), monthly_max)),
+        step=1.0,
+    )
 
-        monthly_min, monthly_max = numeric_limits["MonthlyCharges"]
-        monthly_charges = st.number_input(
-            "Monthly charges",
-            min_value=float(monthly_min),
-            max_value=float(monthly_max),
-            value=float(min(max(70.0, monthly_min), monthly_max)),
-            step=1.0,
-        )
+    total_min, total_max = numeric_limits["TotalCharges"]
+    total_charges = st.number_input(
+        "Total charges",
+        min_value=float(total_min),
+        max_value=float(total_max),
+        value=float(min(max(500.0, total_min), total_max)),
+        step=10.0,
+    )
 
-        total_min, total_max = numeric_limits["TotalCharges"]
-        total_charges = st.number_input(
-            "Total charges",
-            min_value=float(total_min),
-            max_value=float(total_max),
-            value=float(min(max(500.0, total_min), total_max)),
-            step=10.0,
-        )
+    support_min, support_max = numeric_limits["SupportCalls"]
+    support_calls = st.number_input(
+        "Support calls",
+        min_value=int(support_min),
+        max_value=int(support_max),
+        value=min(2, int(support_max)),
+        step=1,
+    )
 
-        support_min, support_max = numeric_limits["SupportCalls"]
-        support_calls = st.number_input(
-            "Support calls",
-            min_value=int(support_min),
-            max_value=int(support_max),
-            value=min(2, int(support_max)),
-            step=1,
-        )
+    contract = st.selectbox("Contract", categories["Contract"])
+    internet_service = st.selectbox(
+        "Internet service", categories["InternetService"]
+    )
+    payment_method = st.selectbox(
+        "Payment method", categories["PaymentMethod"]
+    )
+    paperless_billing = st.selectbox(
+        "Paperless billing", categories["PaperlessBilling"]
+    )
 
-    with right:
-        contract = st.selectbox("Contract", categories["Contract"])
-        internet_service = st.selectbox(
-            "Internet service", categories["InternetService"]
-        )
-        payment_method = st.selectbox(
-            "Payment method", categories["PaymentMethod"]
-        )
-        paperless_billing = st.selectbox(
-            "Paperless billing", categories["PaperlessBilling"]
-        )
-
-        submitted = st.form_submit_button("Predict churn", type="primary", use_container_width=True)
+    submitted = st.form_submit_button("Predict churn")
 
     if submitted:
         customer = pd.DataFrame(
