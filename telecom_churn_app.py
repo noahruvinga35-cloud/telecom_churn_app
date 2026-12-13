@@ -109,7 +109,8 @@ except Exception as error:
 st.subheader(":green[Customer details]")
 
 
-with st.form("churn_prediction_form"):
+
+    with st.form("churn_prediction_form"):
     tenure_min, tenure_max = numeric_limits["Tenure"]
     tenure = st.number_input(
         "Tenure (months)",
@@ -157,8 +158,17 @@ with st.form("churn_prediction_form"):
         "Paperless billing", categories["PaperlessBilling"]
     )
 submitted = st.form_submit_button("Predict churn")
-    submitted = st.form_submit_button("Predict churn", type="primary", use_container_width=True)
- if submitted:
+  
+ # Keep all input fields here, with four spaces of indentation.
+
+    submitted = st.form_submit_button(
+        "Predict churn",
+        type="primary",
+        use_container_width=True,
+    )
+
+if submitted:
+    # Keep the prediction code here, with four spaces of indentation.
         customer = pd.DataFrame(
             [
                 {
