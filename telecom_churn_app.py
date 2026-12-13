@@ -156,8 +156,12 @@ with st.form("churn_prediction_form"):
     paperless_billing = st.selectbox(
         "Paperless billing", categories["PaperlessBilling"]
     )
-
-    submitted = st.form_submit_button("Predict churn")
+submitted = st.form_submit_button(
+    "Predict churn",
+    type="primary",
+    use_container_width=True
+)
+    
 
     if submitted:
         customer = pd.DataFrame(
