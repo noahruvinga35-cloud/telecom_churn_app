@@ -107,10 +107,7 @@ except Exception as error:
     st.stop()
 
 st.subheader(":green[Customer details]")
-
-
-
-   with st.form("churn_prediction_form"):
+with st.form("churn_prediction_form"):
     tenure_min, tenure_max = numeric_limits["Tenure"]
     tenure = st.number_input(
         "Tenure (months)",
