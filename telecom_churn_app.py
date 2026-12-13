@@ -110,7 +110,7 @@ st.subheader(":green[Customer details]")
 
 
 
-    with st.form("churn_prediction_form"):
+   with st.form("churn_prediction_form"):
     tenure_min, tenure_max = numeric_limits["Tenure"]
     tenure = st.number_input(
         "Tenure (months)",
@@ -157,9 +157,6 @@ st.subheader(":green[Customer details]")
     paperless_billing = st.selectbox(
         "Paperless billing", categories["PaperlessBilling"]
     )
-submitted = st.form_submit_button("Predict churn")
-  
- # Keep all input fields here, with four spaces of indentation.
 
     submitted = st.form_submit_button(
         "Predict churn",
@@ -168,23 +165,22 @@ submitted = st.form_submit_button("Predict churn")
     )
 
 if submitted:
-    # Keep the prediction code here, with four spaces of indentation.
-        customer = pd.DataFrame(
-            [
-                {
-                    "Tenure": int(tenure),
-                    "MonthlyCharges": float(monthly_charges),
-                    "TotalCharges": float(total_charges),
-                    "SupportCalls": int(support_calls),
-                    "Contract": contract,
-                    "InternetService": internet_service,
-                    "PaymentMethod": payment_method,
-                    "PaperlessBilling": paperless_billing,
-                }
-            ],
-            columns=FEATURES,
-        )
-if submitted:
+    customer = pd.DataFrame(
+        [
+            {
+                "Tenure": int(tenure),
+                "MonthlyCharges": float(monthly_charges),
+                "TotalCharges": float(total_charges),
+                "SupportCalls": int(support_calls),
+                "Contract": contract,
+                "InternetService": internet_service,
+                "PaymentMethod": payment_method,
+                "PaperlessBilling": paperless_billing,
+            }
+        ],
+        columns=FEATURES,
+    )
+
     prediction = int(model.predict(customer)[0])
     classes = list(model.named_steps["classifier"].classes_)
     churn_probability = float(
@@ -209,8 +205,3 @@ st.caption(
     "This demonstration is trained on the supplied simulated dataset. Its predictions "
     "are estimates, not certainty about an individual customer's future behavior."
 )
-
-
-
-
-
